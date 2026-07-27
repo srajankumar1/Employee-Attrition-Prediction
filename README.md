@@ -2,159 +2,345 @@
 
 # 📊 Employee Attrition Prediction & Inferential Statistics Dashboard
 
-### *IBM HR Analytics • SMOTE • Chi-Square Tests • Shapiro-Wilk • Paired t-Tests • UN SDGs*
+### *Machine Learning • Inferential Statistics • Interactive HR Analytics Dashboard*
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Render-00c7b7?style=for-the-badge&logo=render&logoColor=white)]([https://employee-attrition-prediction.onrender.com](https://employee-attrition-prediction-u7wt.onrender.com/))
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![XGBoost](https://img.shields.io/badge/XGBoost-3.3-228B22?style=for-the-badge&logo=xgboost&logoColor=white)](https://xgboost.readthedocs.io/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+<img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-3.1-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+<img src="https://img.shields.io/badge/scikit--learn-Latest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white"/>
+<img src="https://img.shields.io/badge/XGBoost-Latest-228B22?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/SMOTE-Balanced-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge"/>
+
+<br><br>
+
+<a href="https://employee-attrition-prediction-u7wt.onrender.com/">
+<img src="https://img.shields.io/badge/🚀%20Live%20Demo-Open%20Application-00C7B7?style=for-the-badge"/>
+</a>
+
+<a href="https://github.com/srajankumar1/Employee-Attrition-Prediction">
+<img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github"/>
+</a>
 
 ---
 
-### 🌐 **Live Interactive Web Application**: [employee-attrition-prediction.onrender.com](https://employee-attrition-prediction.onrender.com)
+### 🌐 **Live Application**
+
+## **https://employee-attrition-prediction-u7wt.onrender.com/**
+
+*A Glassmorphism-powered HR Analytics Dashboard for Employee Attrition Prediction using Machine Learning and Inferential Statistics.*
 
 </div>
 
 ---
 
-## 📌 Executive Summary
+# 📖 Overview
 
-Organizations face severe financial and operational losses when key employees leave unexpectedly. Replacing a skilled employee costs **50% to 200% of their annual salary** in recruitment expenses, onboarding, and lost productivity.
+Employee attrition is one of the most expensive challenges for modern organizations. Replacing an experienced employee can cost **50–200% of their annual salary** due to recruitment, onboarding, training, and productivity loss.
 
-This project delivers an end-to-end Machine Learning pipeline and an interactive **Glassmorphism Web Application** for predicting employee attrition using the **IBM HR Analytics Dataset** ($N = 1,470$ employees, 35 features). Grounded in **inferential statistics**, the project applies Chi-Square independence tests, Shapiro-Wilk normality tests, Paired t-tests across model pairs, and evaluates minority class balancing using **SMOTE** (Synthetic Minority Over-sampling Technique).
+This project combines **Machine Learning**, **Inferential Statistics**, and an **interactive Flask web application** to help HR teams predict employee attrition and understand the statistical factors influencing employee turnover.
 
----
+Using the **IBM HR Analytics Dataset (1470 employees, 35 features)**, the project performs:
 
-## ✨ Key Features & Highlights
-
-- 🎯 **Real-time Employee Attrition Predictor**: Interactive HR tool computing instant attrition risk percentages (%), risk tiers (**Low / Medium / High**), top risk drivers, and actionable retention recommendations.
-- 📐 **Rigorous Inferential Statistics**:
-  - **Chi-Square ($\chi^2$) Test of Independence**: Identified **`OverTime`** ($\chi^2 = 136.53, p < 10^{-30}$, Cramér's V = $0.305$) as the #1 statistically significant predictor of attrition.
-  - **Shapiro-Wilk Test**: Verified fold accuracy score normality ($p > 0.05$), validating parametric paired t-tests.
-  - **Paired t-Tests**: Evaluated pairwise model performance differences ($H_0: \mu_A = \mu_B$) across cross-validation folds.
-- ⚡ **4 ML Models $\times$ 3 Sampling Techniques**: Compared **Logistic Regression, Random Forest, XGBoost, and Support Vector Machine (SVM)** across **Stratified K-Fold ($k=10$)**, **Bootstrap Sampling (10 iterations)**, and **SMOTE + K-Fold**.
-- 🌐 **UN Sustainable Development Goals (SDGs)**: Integrated workplace analysis addressing **SDG 3, 9, 11, 12, and 13**.
-- 📓 **Comprehensive Jupyter Notebook**: Complete self-contained notebook ([`Employee_Attrition_Prediction_Inferential_Statistics.ipynb`](Employee_Attrition_Prediction_Inferential_Statistics.ipynb)) with mathematical proofs and plots.
+- 📈 Employee Attrition Prediction
+- 📊 Statistical Hypothesis Testing
+- ⚖️ Model Performance Comparison
+- ⚡ Class Imbalance Handling using SMOTE
+- 🌍 UN Sustainable Development Goal Mapping
 
 ---
 
-## 📐 Inferential Statistics Concepts & Formulas
+# ✨ Features
 
-### 1. Chi-Square ($\chi^2$) Test of Independence
-Evaluates whether categorical attributes (e.g. `OverTime`, `MaritalStatus`, `Department`) have a statistically significant relationship with `Attrition`:
-$$\chi^2 = \sum_{i=1}^{r} \sum_{j=1}^{c} \frac{(O_{ij} - E_{ij})^2}{E_{ij}}$$
-*Effect size measured via **Cramér's V** ($V = \sqrt{\frac{\chi^2}{N \cdot (\min(k, r) - 1)}}$).*
+## 🎯 Interactive Prediction Dashboard
 
-### 2. Shapiro-Wilk Test of Normality
-Verifies whether accuracy scores across folds follow a Gaussian distribution ($p > 0.05$):
-$$W = \frac{\left(\sum_{i=1}^n a_i x_{(i)}\right)^2}{\sum_{i=1}^n (x_i - \bar{x})^2}$$
+✔ Predict employee attrition probability
 
-### 3. Paired t-Test for Model Comparison
-Evaluates whether performance differences between model pairs are statistically meaningful or due to random sampling variation:
-$$t = \frac{\bar{d}}{s_d / \sqrt{k}}$$
-*where $d_i = Acc_{A, i} - Acc_{B, i}$, $\bar{d}$ is the mean fold difference, and $s_d$ is the standard deviation.*
+✔ Instant risk score (%)
 
----
+✔ Risk Level Classification
 
-## 📊 Machine Learning & Sampling Benchmark Results
+- 🟢 Low Risk
+- 🟡 Medium Risk
+- 🔴 High Risk
 
-All 4 models were evaluated across 10-fold cross-validation folds:
+✔ Key factors contributing to attrition
 
-| Sampling Strategy | Machine Learning Model | Mean Accuracy (± Std) | Mean F1-Score | Mean ROC-AUC |
-| :--- | :--- | :--- | :--- | :--- |
-| **Stratified K-Fold ($k=10$)** | **XGBoost** 🏆 | **87.89% ± 2.11%** | **55.91%** | **89.09%** |
-| **Stratified K-Fold ($k=10$)** | Random Forest | 87.55% ± 2.46% | 45.04% | 87.86% |
-| **Stratified K-Fold ($k=10$)** | Logistic Regression | 86.39% ± 2.46% | 52.07% | 87.62% |
-| **Stratified K-Fold ($k=10$)** | Support Vector Machine (SVM) | 85.71% ± 1.46% | 38.83% | 86.12% |
-| **SMOTE + K-Fold (Balanced)** | **XGBoost** 🎯 | **86.67% ± 2.11%** | **57.78%** | **88.48%** |
-| **SMOTE + K-Fold (Balanced)** | Random Forest | 86.33% ± 3.08% | 53.50% | 88.68% |
-| **SMOTE + K-Fold (Balanced)** | Logistic Regression | 80.13% ± 2.67% | 55.71% | 87.33% |
-| **Bootstrap Sampling** | XGBoost | 86.78% ± 1.22% | 52.58% | 87.61% |
-| **Bootstrap Sampling** | Random Forest | 86.97% ± 1.48% | 44.18% | 86.85% |
+✔ HR retention recommendations
 
 ---
 
-## 🌐 United Nations SDGs Addressed
+## 📊 Inferential Statistics
 
-| SDG | Goal | How This Project Relates |
-| :--- | :--- | :--- |
-| **SDG 3** | **Good Health & Well-being** | Identifying overworked employees (heavy OverTime) to prevent burnout and support workplace mental health. |
-| **SDG 9** | **Industry, Innovation & Infrastructure** | Applying machine learning & inferential statistical rigor to modernize HR decision-making. |
-| **SDG 11** | **Sustainable Cities & Communities** | Preserving stable employment reduces economic volatility in local communities. |
-| **SDG 12** | **Responsible Consumption & Production** | Minimizing unnecessary hiring/firing cycles reduces corporate resource waste. |
-| **SDG 13** | **Climate Action** | Promoting flexible work options and reduced commuting lowers carbon emissions. |
+### ✅ Chi-Square Test of Independence
+
+Determines whether categorical variables significantly influence attrition.
+
+**Most Significant Feature**
+
+| Feature | χ² | p-value | Cramér's V |
+|----------|-----|----------|------------|
+| **OverTime** | **136.53** | **< 10⁻³⁰** | **0.305** |
 
 ---
 
-## 📁 Repository Structure
+### ✅ Shapiro-Wilk Normality Test
+
+Verifies whether model accuracy scores follow a normal distribution.
+
+- p > 0.05
+- Supports the use of parametric paired t-tests
+
+---
+
+### ✅ Paired t-Test
+
+Compares the performance of ML models across cross-validation folds.
+
+Hypothesis:
+
+- H₀ : No significant difference
+- H₁ : Significant difference exists
+
+---
+
+# 🤖 Machine Learning Models
+
+The project compares four supervised learning algorithms.
+
+| Model | Purpose |
+|--------|----------|
+| Logistic Regression | Linear baseline |
+| Random Forest | Ensemble learning |
+| XGBoost | Gradient Boosting |
+| Support Vector Machine | Margin-based classifier |
+
+---
+
+# ⚡ Sampling Strategies
+
+Three sampling methods were evaluated.
+
+- Stratified 10-Fold Cross Validation
+- Bootstrap Sampling
+- SMOTE + Stratified K-Fold
+
+---
+
+# 📈 Benchmark Results
+
+| Sampling | Model | Accuracy | F1 Score | ROC-AUC |
+|------------|----------------|-----------|----------|---------|
+| 🏆 Stratified K-Fold | **XGBoost** | **87.89% ± 2.11%** | **55.91%** | **89.09%** |
+| Stratified K-Fold | Random Forest | 87.55% | 45.04% | 87.86% |
+| Stratified K-Fold | Logistic Regression | 86.39% | 52.07% | 87.62% |
+| Stratified K-Fold | SVM | 85.71% | 38.83% | 86.12% |
+| 🎯 SMOTE + K-Fold | **XGBoost** | **86.67%** | **57.78%** | **88.48%** |
+| SMOTE + K-Fold | Random Forest | 86.33% | 53.50% | 88.68% |
+| SMOTE + K-Fold | Logistic Regression | 80.13% | 55.71% | 87.33% |
+| Bootstrap | XGBoost | 86.78% | 52.58% | 87.61% |
+| Bootstrap | Random Forest | 86.97% | 44.18% | 86.85% |
+
+---
+
+# 📐 Mathematical Foundations
+
+## Chi-Square Test
+
+\[
+\chi^2=\sum \frac{(O-E)^2}{E}
+\]
+
+Measures whether two categorical variables are statistically associated.
+
+---
+
+## Shapiro-Wilk Test
+
+\[
+W=\frac{\left(\sum a_i x_{(i)}\right)^2}
+{\sum(x_i-\bar{x})^2}
+\]
+
+Checks normality of model accuracy distributions.
+
+---
+
+## Paired t-Test
+
+\[
+t=\frac{\bar d}{s_d/\sqrt{k}}
+\]
+
+Determines whether two ML models differ significantly.
+
+---
+
+# 🌍 United Nations Sustainable Development Goals
+
+| SDG | Contribution |
+|------|-------------|
+| ❤️ SDG 3 | Improve employee well-being by identifying burnout risks |
+| 🏭 SDG 9 | Data-driven HR decision making |
+| 🏙 SDG 11 | Stable employment contributes to sustainable communities |
+| ♻️ SDG 12 | Reduce unnecessary hiring costs and resource waste |
+| 🌱 SDG 13 | Encourage flexible work and lower commuting emissions |
+
+---
+
+# 📂 Project Structure
 
 ```
-Employee-Attrition-Prediction/
-├── app/
-│   ├── server.py               # Flask REST API server & prediction endpoints
-│   ├── static/
-│   │   ├── css/style.css       # Custom Glassmorphism dark-theme styling
-│   │   └── js/app.js           # Interactive Chart.js logic & REST API client
-│   └── templates/
-│       └── index.html          # Multi-tab dashboard template
-├── src/
-│   ├── data_loader.py          # Data ingestion & categorical encoding
-│   ├── dataset_generator.py     # IBM HR Analytics dataset generator
-│   ├── eda_stats.py            # Chi-Square tests & Cramér's V effect size
-│   ├── sampling.py             # Stratified K-Fold, Bootstrap, & SMOTE sampling
-│   ├── model_trainer.py        # ML training & fold-wise cross-validation
-│   ├── statistical_tests.py    # Shapiro-Wilk normality & Paired t-tests
-│   └── train_and_evaluate.py   # Main pipeline orchestrator
-├── data/
-│   ├── ibm_hr_attrition.csv    # IBM HR Analytics dataset (1,470 rows, 35 features)
-│   ├── results.json            # Pre-computed statistical benchmark results
-│   └── model_artifacts.pkl     # Production ML model & scaler artifacts
-├── Employee_Attrition_Prediction_Inferential_Statistics.ipynb # Complete Jupyter Notebook
-├── Procfile                    # Production WSGI process file for Render
-├── render.yaml                 # Render Blueprint configuration
-├── requirements.txt            # Python dependency requirements
-└── README.md                   # Project documentation
+Employee-Attrition-Prediction
+│
+├── app
+│   ├── server.py
+│   ├── static
+│   │     ├── css
+│   │     └── js
+│   └── templates
+│
+├── src
+│   ├── data_loader.py
+│   ├── sampling.py
+│   ├── model_trainer.py
+│   ├── statistical_tests.py
+│   └── train_and_evaluate.py
+│
+├── data
+│   ├── ibm_hr_attrition.csv
+│   ├── results.json
+│   └── model_artifacts.pkl
+│
+├── Employee_Attrition_Prediction_Inferential_Statistics.ipynb
+├── requirements.txt
+├── render.yaml
+├── Procfile
+└── README.md
 ```
 
 ---
 
-## ⚙️ Local Setup & Installation
+# 🚀 Getting Started
 
-### 1. Clone the Repository
+## Clone Repository
+
 ```bash
 git clone https://github.com/srajankumar1/Employee-Attrition-Prediction.git
+
 cd Employee-Attrition-Prediction
 ```
 
-### 2. Create Virtual Environment & Install Dependencies
+---
+
+## Create Virtual Environment
+
 ```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv venv
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run full statistical training pipeline
+---
+
+## Train Models
+
 ```bash
 python src/train_and_evaluate.py
 ```
 
-### 4. Launch the Web Application
+---
+
+## Launch Application
+
 ```bash
 python app/server.py
 ```
-Open **`http://127.0.0.1:5001`** in your browser! 🚀
+
+Open
+
+```
+http://127.0.0.1:5001
+```
+
+or visit the deployed application:
+
+## 🌐 https://employee-attrition-prediction-u7wt.onrender.com/
 
 ---
 
-## 👨‍💻 Author
+# 📸 Dashboard Preview
 
-**Srajan Kumar**  
-- **GitHub**: [@srajankumar1](https://github.com/srajankumar1)  
-- **Live Demo**: [employee-attrition-prediction.onrender.com]([https://employee-attrition-prediction-u7wt.onrender.com/])
+> *(Add screenshots here)*
+
+```
+assets/dashboard.png
+
+assets/prediction.png
+
+assets/statistics.png
+```
+
+---
+
+# 🛠 Tech Stack
+
+- Python
+- Flask
+- Scikit-Learn
+- XGBoost
+- Pandas
+- NumPy
+- SciPy
+- Matplotlib
+- Chart.js
+- HTML
+- CSS
+- JavaScript
+
+---
+
+# 👨‍💻 Author
+
+## **Srajan Kumar**
+
+🎓 Artificial Intelligence & Machine Learning Student
+
+### GitHub
+
+https://github.com/srajankumar1
+
+### Live Demo
+
+https://employee-attrition-prediction-u7wt.onrender.com/
+
+---
+
+# ⭐ If you found this project useful
+
+Please consider giving it a ⭐ on GitHub.
+
+It helps others discover the project and motivates future improvements.
 
 ---
 
 ## 📜 License
-This project is open-source under the [MIT License](LICENSE).
+
+Released under the **MIT License**.
