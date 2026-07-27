@@ -146,32 +146,47 @@ Three sampling methods were evaluated.
 
 ## Chi-Square Test
 
-\[
-\chi^2=\sum \frac{(O-E)^2}{E}
-\]
+**Formula**
 
-Measures whether two categorical variables are statistically associated.
+χ² = Σ((O − E)² / E)
+
+**Purpose**
+
+Determines whether two categorical variables are statistically associated.
+
+In this project, the Chi-Square Test identified **OverTime** as the strongest predictor of employee attrition.
 
 ---
 
 ## Shapiro-Wilk Test
 
-\[
-W=\frac{\left(\sum a_i x_{(i)}\right)^2}
-{\sum(x_i-\bar{x})^2}
-\]
+**Formula**
 
-Checks normality of model accuracy distributions.
+W = (Σaᵢxᵢ)² / Σ(xᵢ − x̄)²
+
+**Purpose**
+
+Checks whether model accuracy scores follow a normal distribution.
+
+A **p-value > 0.05** indicates that the data is approximately normally distributed, allowing the use of parametric statistical tests.
 
 ---
 
 ## Paired t-Test
 
-\[
-t=\frac{\bar d}{s_d/\sqrt{k}}
-\]
+**Formula**
 
-Determines whether two ML models differ significantly.
+t = d̄ / (s_d / √k)
+
+Where:
+
+- **d̄** = Mean difference between paired observations
+- **s_d** = Standard deviation of the differences
+- **k** = Number of cross-validation folds
+
+**Purpose**
+
+Determines whether the performance difference between two machine learning models is statistically significant.
 
 ---
 
@@ -216,86 +231,6 @@ Employee-Attrition-Prediction
 ├── render.yaml
 ├── Procfile
 └── README.md
-```
-
----
-
-# 🚀 Getting Started
-
-## Clone Repository
-
-```bash
-git clone https://github.com/srajankumar1/Employee-Attrition-Prediction.git
-
-cd Employee-Attrition-Prediction
-```
-
----
-
-## Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-### Linux / macOS
-
-```bash
-source venv/bin/activate
-```
-
----
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Train Models
-
-```bash
-python src/train_and_evaluate.py
-```
-
----
-
-## Launch Application
-
-```bash
-python app/server.py
-```
-
-Open
-
-```
-http://127.0.0.1:5001
-```
-
-or visit the deployed application:
-
-## 🌐 https://employee-attrition-prediction-u7wt.onrender.com/
-
----
-
-# 📸 Dashboard Preview
-
-> *(Add screenshots here)*
-
-```
-assets/dashboard.png
-
-assets/prediction.png
-
-assets/statistics.png
 ```
 
 ---
