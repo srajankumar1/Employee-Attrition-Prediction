@@ -4,7 +4,7 @@
 
 ### *IBM HR Analytics • SMOTE • Chi-Square Tests • Shapiro-Wilk • Paired t-Tests • UN SDGs*
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Render-00c7b7?style=for-the-badge&logo=render&logoColor=white)](https://employee-attrition-prediction.onrender.com)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Render-00c7b7?style=for-the-badge&logo=render&logoColor=white)]([https://employee-attrition-prediction.onrender.com](https://employee-attrition-prediction-u7wt.onrender.com/))
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
