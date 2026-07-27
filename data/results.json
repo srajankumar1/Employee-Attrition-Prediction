@@ -1,0 +1,1394 @@
+{
+  "summary": {
+    "total_employees": 1470,
+    "attrition_count": 252,
+    "no_attrition_count": 1218,
+    "attrition_rate_pct": 17.14,
+    "num_features": 44
+  },
+  "chi2_results": [
+    {
+      "feature": "OverTime",
+      "chi2_stat": 136.5277,
+      "p_value": 1.5296274767016027e-31,
+      "p_value_formatted": "1.5296e-31",
+      "dof": 1,
+      "cramers_v": 0.3048,
+      "is_significant": true,
+      "contingency_table": {
+        "categories": [
+          "No",
+          "Yes"
+        ],
+        "no_attrition": [
+          946,
+          272
+        ],
+        "yes_attrition": [
+          103,
+          149
+        ]
+      }
+    },
+    {
+      "feature": "BusinessTravel",
+      "chi2_stat": 32.6274,
+      "p_value": 8.223177884412999e-08,
+      "p_value_formatted": "8.2232e-08",
+      "dof": 2,
+      "cramers_v": 0.149,
+      "is_significant": true,
+      "contingency_table": {
+        "categories": [
+          "Non-Travel",
+          "Travel_Frequently",
+          "Travel_Rarely"
+        ],
+        "no_attrition": [
+          111,
+          167,
+          940
+        ],
+        "yes_attrition": [
+          16,
+          71,
+          165
+        ]
+      }
+    },
+    {
+      "feature": "MaritalStatus",
+      "chi2_stat": 29.678,
+      "p_value": 3.5933683601597255e-07,
+      "p_value_formatted": "3.5934e-07",
+      "dof": 2,
+      "cramers_v": 0.1421,
+      "is_significant": true,
+      "contingency_table": {
+        "categories": [
+          "Divorced",
+          "Married",
+          "Single"
+        ],
+        "no_attrition": [
+          237,
+          618,
+          363
+        ],
+        "yes_attrition": [
+          31,
+          102,
+          119
+        ]
+      }
+    },
+    {
+      "feature": "EducationField",
+      "chi2_stat": 7.8444,
+      "p_value": 0.16502031831044386,
+      "p_value_formatted": "0.1650",
+      "dof": 5,
+      "cramers_v": 0.0731,
+      "is_significant": false,
+      "contingency_table": {
+        "categories": [
+          "Human Resources",
+          "Life Sciences",
+          "Marketing",
+          "Medical",
+          "Other",
+          "Technical Degree"
+        ],
+        "no_attrition": [
+          31,
+          486,
+          159,
+          387,
+          52,
+          103
+        ],
+        "yes_attrition": [
+          7,
+          102,
+          19,
+          82,
+          15,
+          27
+        ]
+      }
+    },
+    {
+      "feature": "JobRole",
+      "chi2_stat": 10.4415,
+      "p_value": 0.23539212123459455,
+      "p_value_formatted": "0.2354",
+      "dof": 8,
+      "cramers_v": 0.0843,
+      "is_significant": false,
+      "contingency_table": {
+        "categories": [
+          "Healthcare Representative",
+          "Human Resources",
+          "Laboratory Technician",
+          "Manager",
+          "Manufacturing Director",
+          "Research Director",
+          "Research Scientist",
+          "Sales Executive",
+          "Sales Representative"
+        ],
+        "no_attrition": [
+          94,
+          62,
+          266,
+          33,
+          110,
+          31,
+          283,
+          256,
+          83
+        ],
+        "yes_attrition": [
+          25,
+          13,
+          52,
+          14,
+          22,
+          9,
+          54,
+          42,
+          21
+        ]
+      }
+    },
+    {
+      "feature": "Gender",
+      "chi2_stat": 0.5721,
+      "p_value": 0.44944442766602377,
+      "p_value_formatted": "0.4494",
+      "dof": 1,
+      "cramers_v": 0.0197,
+      "is_significant": false,
+      "contingency_table": {
+        "categories": [
+          "Female",
+          "Male"
+        ],
+        "no_attrition": [
+          483,
+          735
+        ],
+        "yes_attrition": [
+          107,
+          145
+        ]
+      }
+    },
+    {
+      "feature": "Department",
+      "chi2_stat": 0.1076,
+      "p_value": 0.947633638269653,
+      "p_value_formatted": "0.9476",
+      "dof": 2,
+      "cramers_v": 0.0086,
+      "is_significant": false,
+      "contingency_table": {
+        "categories": [
+          "Human Resources",
+          "Research & Development",
+          "Sales"
+        ],
+        "no_attrition": [
+          67,
+          800,
+          351
+        ],
+        "yes_attrition": [
+          15,
+          166,
+          71
+        ]
+      }
+    }
+  ],
+  "strategies": {
+    "Stratified K-Fold (k=10)": {
+      "models": [
+        {
+          "model_name": "Logistic Regression",
+          "fold_accuracies": [
+            0.8707,
+            0.8639,
+            0.8367,
+            0.8163,
+            0.8776,
+            0.8435,
+            0.898,
+            0.898,
+            0.8639,
+            0.8707
+          ],
+          "fold_precisions": [
+            0.6667,
+            0.8571,
+            0.5294,
+            0.4545,
+            0.7333,
+            0.55,
+            0.75,
+            0.9167,
+            0.6875,
+            0.6667
+          ],
+          "fold_recalls": [
+            0.48,
+            0.24,
+            0.36,
+            0.4,
+            0.44,
+            0.44,
+            0.6,
+            0.44,
+            0.4231,
+            0.5385
+          ],
+          "fold_f1s": [
+            0.5581,
+            0.375,
+            0.4286,
+            0.4255,
+            0.55,
+            0.4889,
+            0.6667,
+            0.5946,
+            0.5238,
+            0.5957
+          ],
+          "fold_rocs": [
+            0.9108,
+            0.9364,
+            0.8121,
+            0.8577,
+            0.8377,
+            0.8007,
+            0.8993,
+            0.9141,
+            0.8957,
+            0.8973
+          ],
+          "mean_accuracy": 0.8639,
+          "std_accuracy": 0.0246,
+          "mean_f1": 0.5207,
+          "std_f1": 0.0863,
+          "mean_roc": 0.8762,
+          "std_roc": 0.0439
+        },
+        {
+          "model_name": "Random Forest",
+          "fold_accuracies": [
+            0.8776,
+            0.9048,
+            0.8707,
+            0.8707,
+            0.8844,
+            0.8707,
+            0.9252,
+            0.8571,
+            0.8299,
+            0.8639
+          ],
+          "fold_precisions": [
+            0.8889,
+            1.0,
+            0.875,
+            0.875,
+            1.0,
+            0.8,
+            1.0,
+            1.0,
+            0.6,
+            0.8
+          ],
+          "fold_recalls": [
+            0.32,
+            0.44,
+            0.28,
+            0.28,
+            0.32,
+            0.32,
+            0.56,
+            0.16,
+            0.1154,
+            0.3077
+          ],
+          "fold_f1s": [
+            0.4706,
+            0.6111,
+            0.4242,
+            0.4242,
+            0.4848,
+            0.4571,
+            0.7179,
+            0.2759,
+            0.1935,
+            0.4444
+          ],
+          "fold_rocs": [
+            0.9328,
+            0.9036,
+            0.8275,
+            0.8643,
+            0.8482,
+            0.8289,
+            0.9482,
+            0.8695,
+            0.883,
+            0.8802
+          ],
+          "mean_accuracy": 0.8755,
+          "std_accuracy": 0.0246,
+          "mean_f1": 0.4504,
+          "std_f1": 0.1403,
+          "mean_roc": 0.8786,
+          "std_roc": 0.0384
+        },
+        {
+          "model_name": "XGBoost",
+          "fold_accuracies": [
+            0.9048,
+            0.9048,
+            0.8844,
+            0.8435,
+            0.8707,
+            0.8435,
+            0.898,
+            0.8844,
+            0.8844,
+            0.8707
+          ],
+          "fold_precisions": [
+            0.8667,
+            0.8667,
+            0.8333,
+            0.5455,
+            0.7143,
+            0.5625,
+            0.7778,
+            0.9,
+            0.8462,
+            0.7059
+          ],
+          "fold_recalls": [
+            0.52,
+            0.52,
+            0.4,
+            0.48,
+            0.4,
+            0.36,
+            0.56,
+            0.36,
+            0.4231,
+            0.4615
+          ],
+          "fold_f1s": [
+            0.65,
+            0.65,
+            0.5405,
+            0.5106,
+            0.5128,
+            0.439,
+            0.6512,
+            0.5143,
+            0.5641,
+            0.5581
+          ],
+          "fold_rocs": [
+            0.9066,
+            0.9315,
+            0.858,
+            0.8964,
+            0.8957,
+            0.8187,
+            0.9377,
+            0.8957,
+            0.8935,
+            0.8754
+          ],
+          "mean_accuracy": 0.8789,
+          "std_accuracy": 0.0211,
+          "mean_f1": 0.5591,
+          "std_f1": 0.068,
+          "mean_roc": 0.8909,
+          "std_roc": 0.0327
+        },
+        {
+          "model_name": "SVM",
+          "fold_accuracies": [
+            0.8639,
+            0.8639,
+            0.8435,
+            0.8367,
+            0.8503,
+            0.8639,
+            0.8912,
+            0.8435,
+            0.8571,
+            0.8571
+          ],
+          "fold_precisions": [
+            0.8571,
+            0.8571,
+            0.5714,
+            0.5385,
+            0.8,
+            0.6923,
+            0.9091,
+            0.6667,
+            0.7778,
+            0.7778
+          ],
+          "fold_recalls": [
+            0.24,
+            0.24,
+            0.32,
+            0.28,
+            0.16,
+            0.36,
+            0.4,
+            0.16,
+            0.2692,
+            0.2692
+          ],
+          "fold_f1s": [
+            0.375,
+            0.375,
+            0.4103,
+            0.3684,
+            0.2667,
+            0.4737,
+            0.5556,
+            0.2581,
+            0.4,
+            0.4
+          ],
+          "fold_rocs": [
+            0.903,
+            0.9203,
+            0.7938,
+            0.8362,
+            0.8184,
+            0.7889,
+            0.8948,
+            0.8843,
+            0.8716,
+            0.9011
+          ],
+          "mean_accuracy": 0.8571,
+          "std_accuracy": 0.0146,
+          "mean_f1": 0.3883,
+          "std_f1": 0.0828,
+          "mean_roc": 0.8612,
+          "std_roc": 0.0456
+        }
+      ],
+      "shapiro_wilk": [
+        {
+          "model_name": "Logistic Regression",
+          "w_stat": 0.9446,
+          "p_value": 0.605,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "Random Forest",
+          "w_stat": 0.9474,
+          "p_value": 0.6382,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "XGBoost",
+          "w_stat": 0.8906,
+          "p_value": 0.1722,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "SVM",
+          "w_stat": 0.9082,
+          "p_value": 0.2685,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        }
+      ],
+      "paired_ttests": [
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "Random Forest",
+          "comparison": "Logistic Regression vs Random Forest",
+          "mean_diff": -0.0116,
+          "t_stat": -1.1636,
+          "p_value": 0.2745,
+          "is_significant": false,
+          "conclusion": "No significant difference between Logistic Regression and Random Forest (p >= 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "XGBoost",
+          "comparison": "Logistic Regression vs XGBoost",
+          "mean_diff": -0.015,
+          "t_stat": -2.1797,
+          "p_value": 0.0572,
+          "is_significant": false,
+          "conclusion": "No significant difference between Logistic Regression and XGBoost (p >= 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "SVM",
+          "comparison": "Logistic Regression vs SVM",
+          "mean_diff": 0.0068,
+          "t_stat": 0.9696,
+          "p_value": 0.3576,
+          "is_significant": false,
+          "conclusion": "No significant difference between Logistic Regression and SVM (p >= 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "XGBoost",
+          "comparison": "Random Forest vs XGBoost",
+          "mean_diff": -0.0034,
+          "t_stat": -0.3884,
+          "p_value": 0.7068,
+          "is_significant": false,
+          "conclusion": "No significant difference between Random Forest and XGBoost (p >= 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "SVM",
+          "comparison": "Random Forest vs SVM",
+          "mean_diff": 0.0184,
+          "t_stat": 2.8641,
+          "p_value": 0.0187,
+          "is_significant": true,
+          "conclusion": "Random Forest significantly outperforms SVM (p < 0.05)"
+        },
+        {
+          "model_1": "XGBoost",
+          "model_2": "SVM",
+          "comparison": "XGBoost vs SVM",
+          "mean_diff": 0.0218,
+          "t_stat": 3.3611,
+          "p_value": 0.0084,
+          "is_significant": true,
+          "conclusion": "XGBoost significantly outperforms SVM (p < 0.05)"
+        }
+      ]
+    },
+    "Bootstrap Sampling (10 iterations)": {
+      "models": [
+        {
+          "model_name": "Logistic Regression",
+          "fold_accuracies": [
+            0.852,
+            0.844,
+            0.8532,
+            0.8598,
+            0.8625,
+            0.8659,
+            0.8542,
+            0.8541,
+            0.8569,
+            0.8481
+          ],
+          "fold_precisions": [
+            0.5714,
+            0.4935,
+            0.5319,
+            0.6494,
+            0.5663,
+            0.6154,
+            0.629,
+            0.6462,
+            0.6333,
+            0.68
+          ],
+          "fold_recalls": [
+            0.4348,
+            0.4634,
+            0.5882,
+            0.5102,
+            0.5529,
+            0.5333,
+            0.4149,
+            0.4421,
+            0.427,
+            0.4679
+          ],
+          "fold_f1s": [
+            0.4938,
+            0.478,
+            0.5587,
+            0.5714,
+            0.5595,
+            0.5714,
+            0.5,
+            0.525,
+            0.5101,
+            0.5543
+          ],
+          "fold_rocs": [
+            0.8602,
+            0.8584,
+            0.8718,
+            0.8878,
+            0.8946,
+            0.8885,
+            0.8299,
+            0.8731,
+            0.8725,
+            0.8488
+          ],
+          "mean_accuracy": 0.8551,
+          "std_accuracy": 0.0062,
+          "mean_f1": 0.5322,
+          "std_f1": 0.0332,
+          "mean_roc": 0.8686,
+          "std_roc": 0.0188
+        },
+        {
+          "model_name": "Random Forest",
+          "fold_accuracies": [
+            0.8718,
+            0.8797,
+            0.8848,
+            0.8748,
+            0.8848,
+            0.8771,
+            0.8486,
+            0.8656,
+            0.8725,
+            0.837
+          ],
+          "fold_precisions": [
+            0.8387,
+            0.75,
+            0.8485,
+            0.9429,
+            0.7674,
+            0.8158,
+            0.7826,
+            0.8571,
+            0.9,
+            0.92
+          ],
+          "fold_recalls": [
+            0.2826,
+            0.3293,
+            0.3294,
+            0.3367,
+            0.3882,
+            0.3444,
+            0.1915,
+            0.3158,
+            0.3034,
+            0.211
+          ],
+          "fold_f1s": [
+            0.4228,
+            0.4576,
+            0.4746,
+            0.4962,
+            0.5156,
+            0.4844,
+            0.3077,
+            0.4615,
+            0.4538,
+            0.3433
+          ],
+          "fold_rocs": [
+            0.8702,
+            0.8519,
+            0.8724,
+            0.8917,
+            0.8904,
+            0.8775,
+            0.8487,
+            0.8557,
+            0.8733,
+            0.8528
+          ],
+          "mean_accuracy": 0.8697,
+          "std_accuracy": 0.0148,
+          "mean_f1": 0.4418,
+          "std_f1": 0.0633,
+          "mean_roc": 0.8685,
+          "std_roc": 0.0149
+        },
+        {
+          "model_name": "XGBoost",
+          "fold_accuracies": [
+            0.8755,
+            0.8741,
+            0.8717,
+            0.8692,
+            0.8829,
+            0.8641,
+            0.8523,
+            0.8676,
+            0.8804,
+            0.8407
+          ],
+          "fold_precisions": [
+            0.7255,
+            0.6087,
+            0.6212,
+            0.7121,
+            0.6719,
+            0.6349,
+            0.6471,
+            0.7708,
+            0.78,
+            0.7674
+          ],
+          "fold_recalls": [
+            0.4022,
+            0.5122,
+            0.4824,
+            0.4796,
+            0.5059,
+            0.4444,
+            0.3511,
+            0.3895,
+            0.4382,
+            0.3028
+          ],
+          "fold_f1s": [
+            0.5175,
+            0.5563,
+            0.543,
+            0.5732,
+            0.5772,
+            0.5229,
+            0.4552,
+            0.5175,
+            0.5612,
+            0.4342
+          ],
+          "fold_rocs": [
+            0.8904,
+            0.8639,
+            0.8707,
+            0.89,
+            0.9004,
+            0.8643,
+            0.8635,
+            0.8822,
+            0.8875,
+            0.8481
+          ],
+          "mean_accuracy": 0.8678,
+          "std_accuracy": 0.0122,
+          "mean_f1": 0.5258,
+          "std_f1": 0.0457,
+          "mean_roc": 0.8761,
+          "std_roc": 0.0155
+        },
+        {
+          "model_name": "SVM",
+          "fold_accuracies": [
+            0.8394,
+            0.8477,
+            0.8643,
+            0.8598,
+            0.8569,
+            0.8622,
+            0.8411,
+            0.8503,
+            0.8647,
+            0.8426
+          ],
+          "fold_precisions": [
+            0.5429,
+            0.5088,
+            0.5938,
+            0.7556,
+            0.5667,
+            0.6739,
+            0.6047,
+            0.7297,
+            0.7632,
+            0.7857
+          ],
+          "fold_recalls": [
+            0.2065,
+            0.3537,
+            0.4471,
+            0.3469,
+            0.4,
+            0.3444,
+            0.2766,
+            0.2842,
+            0.3258,
+            0.3028
+          ],
+          "fold_f1s": [
+            0.2992,
+            0.4173,
+            0.5101,
+            0.4755,
+            0.469,
+            0.4559,
+            0.3796,
+            0.4091,
+            0.4567,
+            0.4371
+          ],
+          "fold_rocs": [
+            0.8497,
+            0.8272,
+            0.867,
+            0.8582,
+            0.8718,
+            0.8835,
+            0.8251,
+            0.8428,
+            0.8638,
+            0.8612
+          ],
+          "mean_accuracy": 0.8529,
+          "std_accuracy": 0.0094,
+          "mean_f1": 0.431,
+          "std_f1": 0.0563,
+          "mean_roc": 0.855,
+          "std_roc": 0.0179
+        }
+      ],
+      "shapiro_wilk": [
+        {
+          "model_name": "Logistic Regression",
+          "w_stat": 0.9834,
+          "p_value": 0.9808,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "Random Forest",
+          "w_stat": 0.8519,
+          "p_value": 0.0612,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "XGBoost",
+          "w_stat": 0.9079,
+          "p_value": 0.2672,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "SVM",
+          "w_stat": 0.8965,
+          "p_value": 0.2005,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        }
+      ],
+      "paired_ttests": [
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "Random Forest",
+          "comparison": "Logistic Regression vs Random Forest",
+          "mean_diff": -0.0146,
+          "t_stat": -3.1681,
+          "p_value": 0.0114,
+          "is_significant": true,
+          "conclusion": "Random Forest significantly outperforms Logistic Regression (p < 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "XGBoost",
+          "comparison": "Logistic Regression vs XGBoost",
+          "mean_diff": -0.0128,
+          "t_stat": -3.1645,
+          "p_value": 0.0115,
+          "is_significant": true,
+          "conclusion": "XGBoost significantly outperforms Logistic Regression (p < 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "SVM",
+          "comparison": "Logistic Regression vs SVM",
+          "mean_diff": 0.0022,
+          "t_stat": 0.8617,
+          "p_value": 0.4112,
+          "is_significant": false,
+          "conclusion": "No significant difference between Logistic Regression and SVM (p >= 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "XGBoost",
+          "comparison": "Random Forest vs XGBoost",
+          "mean_diff": 0.0018,
+          "t_stat": 0.787,
+          "p_value": 0.4515,
+          "is_significant": false,
+          "conclusion": "No significant difference between Random Forest and XGBoost (p >= 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "SVM",
+          "comparison": "Random Forest vs SVM",
+          "mean_diff": 0.0168,
+          "t_stat": 4.4302,
+          "p_value": 0.0016,
+          "is_significant": true,
+          "conclusion": "Random Forest significantly outperforms SVM (p < 0.05)"
+        },
+        {
+          "model_1": "XGBoost",
+          "model_2": "SVM",
+          "comparison": "XGBoost vs SVM",
+          "mean_diff": 0.0149,
+          "t_stat": 3.9913,
+          "p_value": 0.0032,
+          "is_significant": true,
+          "conclusion": "XGBoost significantly outperforms SVM (p < 0.05)"
+        }
+      ]
+    },
+    "SMOTE + K-Fold (Balanced)": {
+      "models": [
+        {
+          "model_name": "Logistic Regression",
+          "fold_accuracies": [
+            0.8027,
+            0.8367,
+            0.7823,
+            0.7755,
+            0.8095,
+            0.7415,
+            0.8163,
+            0.8299,
+            0.8095,
+            0.8095
+          ],
+          "fold_precisions": [
+            0.4545,
+            0.5128,
+            0.4103,
+            0.4,
+            0.4545,
+            0.3556,
+            0.4762,
+            0.5,
+            0.4773,
+            0.4773
+          ],
+          "fold_recalls": [
+            0.8,
+            0.8,
+            0.64,
+            0.64,
+            0.6,
+            0.64,
+            0.8,
+            0.76,
+            0.8077,
+            0.8077
+          ],
+          "fold_f1s": [
+            0.5797,
+            0.625,
+            0.5,
+            0.4923,
+            0.5172,
+            0.4571,
+            0.597,
+            0.6032,
+            0.6,
+            0.6
+          ],
+          "fold_rocs": [
+            0.9039,
+            0.9233,
+            0.8338,
+            0.8525,
+            0.8407,
+            0.7984,
+            0.8948,
+            0.898,
+            0.8957,
+            0.8922
+          ],
+          "mean_accuracy": 0.8013,
+          "std_accuracy": 0.0267,
+          "mean_f1": 0.5571,
+          "std_f1": 0.0562,
+          "mean_roc": 0.8733,
+          "std_roc": 0.0375
+        },
+        {
+          "model_name": "Random Forest",
+          "fold_accuracies": [
+            0.8844,
+            0.8776,
+            0.8639,
+            0.7959,
+            0.8503,
+            0.8299,
+            0.9116,
+            0.8776,
+            0.8844,
+            0.8571
+          ],
+          "fold_precisions": [
+            0.6667,
+            0.8889,
+            0.6667,
+            0.3913,
+            0.5789,
+            0.5,
+            0.8333,
+            0.7059,
+            0.7647,
+            0.6316
+          ],
+          "fold_recalls": [
+            0.64,
+            0.32,
+            0.4,
+            0.36,
+            0.44,
+            0.4,
+            0.6,
+            0.48,
+            0.5,
+            0.4615
+          ],
+          "fold_f1s": [
+            0.6531,
+            0.4706,
+            0.5,
+            0.375,
+            0.5,
+            0.4444,
+            0.6977,
+            0.5714,
+            0.6047,
+            0.5333
+          ],
+          "fold_rocs": [
+            0.9102,
+            0.9613,
+            0.8656,
+            0.859,
+            0.8731,
+            0.843,
+            0.9282,
+            0.8718,
+            0.8821,
+            0.8741
+          ],
+          "mean_accuracy": 0.8633,
+          "std_accuracy": 0.0308,
+          "mean_f1": 0.535,
+          "std_f1": 0.0933,
+          "mean_roc": 0.8868,
+          "std_roc": 0.034
+        },
+        {
+          "model_name": "XGBoost",
+          "fold_accuracies": [
+            0.8707,
+            0.898,
+            0.8707,
+            0.8231,
+            0.8639,
+            0.8367,
+            0.8844,
+            0.8844,
+            0.8707,
+            0.8639
+          ],
+          "fold_precisions": [
+            0.6154,
+            0.7778,
+            0.6875,
+            0.4783,
+            0.6087,
+            0.5217,
+            0.6818,
+            0.7222,
+            0.6842,
+            0.625
+          ],
+          "fold_recalls": [
+            0.64,
+            0.56,
+            0.44,
+            0.44,
+            0.56,
+            0.48,
+            0.6,
+            0.52,
+            0.5,
+            0.5769
+          ],
+          "fold_f1s": [
+            0.6275,
+            0.6512,
+            0.5366,
+            0.4583,
+            0.5833,
+            0.5,
+            0.6383,
+            0.6047,
+            0.5778,
+            0.6
+          ],
+          "fold_rocs": [
+            0.9118,
+            0.9508,
+            0.8554,
+            0.8616,
+            0.8793,
+            0.8197,
+            0.9364,
+            0.883,
+            0.8795,
+            0.8706
+          ],
+          "mean_accuracy": 0.8667,
+          "std_accuracy": 0.0211,
+          "mean_f1": 0.5778,
+          "std_f1": 0.059,
+          "mean_roc": 0.8848,
+          "std_roc": 0.0369
+        },
+        {
+          "model_name": "SVM",
+          "fold_accuracies": [
+            0.8503,
+            0.8571,
+            0.8435,
+            0.8027,
+            0.8435,
+            0.7959,
+            0.8367,
+            0.8571,
+            0.8367,
+            0.8299
+          ],
+          "fold_precisions": [
+            0.56,
+            0.6111,
+            0.55,
+            0.4231,
+            0.5625,
+            0.4138,
+            0.52,
+            0.6,
+            0.55,
+            0.5185
+          ],
+          "fold_recalls": [
+            0.56,
+            0.44,
+            0.44,
+            0.44,
+            0.36,
+            0.48,
+            0.52,
+            0.48,
+            0.4231,
+            0.5385
+          ],
+          "fold_f1s": [
+            0.56,
+            0.5116,
+            0.4889,
+            0.4314,
+            0.439,
+            0.4444,
+            0.52,
+            0.5333,
+            0.4783,
+            0.5283
+          ],
+          "fold_rocs": [
+            0.861,
+            0.882,
+            0.7928,
+            0.8216,
+            0.802,
+            0.7731,
+            0.8744,
+            0.8511,
+            0.8147,
+            0.8671
+          ],
+          "mean_accuracy": 0.8353,
+          "std_accuracy": 0.0199,
+          "mean_f1": 0.4935,
+          "std_f1": 0.0421,
+          "mean_roc": 0.834,
+          "std_roc": 0.0361
+        }
+      ],
+      "shapiro_wilk": [
+        {
+          "model_name": "Logistic Regression",
+          "w_stat": 0.9155,
+          "p_value": 0.3209,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "Random Forest",
+          "w_stat": 0.9438,
+          "p_value": 0.5964,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "XGBoost",
+          "w_stat": 0.9131,
+          "p_value": 0.3027,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        },
+        {
+          "model_name": "SVM",
+          "w_stat": 0.8642,
+          "p_value": 0.0856,
+          "is_normal": true,
+          "interpretation": "Normal Distribution (Valid for Paired t-test)"
+        }
+      ],
+      "paired_ttests": [
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "Random Forest",
+          "comparison": "Logistic Regression vs Random Forest",
+          "mean_diff": -0.0619,
+          "t_stat": -7.7268,
+          "p_value": 0.0,
+          "is_significant": true,
+          "conclusion": "Random Forest significantly outperforms Logistic Regression (p < 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "XGBoost",
+          "comparison": "Logistic Regression vs XGBoost",
+          "mean_diff": -0.0653,
+          "t_stat": -13.3838,
+          "p_value": 0.0,
+          "is_significant": true,
+          "conclusion": "XGBoost significantly outperforms Logistic Regression (p < 0.05)"
+        },
+        {
+          "model_1": "Logistic Regression",
+          "model_2": "SVM",
+          "comparison": "Logistic Regression vs SVM",
+          "mean_diff": -0.034,
+          "t_stat": -7.151,
+          "p_value": 0.0001,
+          "is_significant": true,
+          "conclusion": "SVM significantly outperforms Logistic Regression (p < 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "XGBoost",
+          "comparison": "Random Forest vs XGBoost",
+          "mean_diff": -0.0034,
+          "t_stat": -0.6379,
+          "p_value": 0.5394,
+          "is_significant": false,
+          "conclusion": "No significant difference between Random Forest and XGBoost (p >= 0.05)"
+        },
+        {
+          "model_1": "Random Forest",
+          "model_2": "SVM",
+          "comparison": "Random Forest vs SVM",
+          "mean_diff": 0.0279,
+          "t_stat": 3.9533,
+          "p_value": 0.0033,
+          "is_significant": true,
+          "conclusion": "Random Forest significantly outperforms SVM (p < 0.05)"
+        },
+        {
+          "model_1": "XGBoost",
+          "model_2": "SVM",
+          "comparison": "XGBoost vs SVM",
+          "mean_diff": 0.0313,
+          "t_stat": 10.1572,
+          "p_value": 0.0,
+          "is_significant": true,
+          "conclusion": "XGBoost significantly outperforms SVM (p < 0.05)"
+        }
+      ]
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "DistanceFromHome",
+      "importance": 0.1247
+    },
+    {
+      "feature": "OverTime_Yes",
+      "importance": 0.0749
+    },
+    {
+      "feature": "JobSatisfaction",
+      "importance": 0.0748
+    },
+    {
+      "feature": "MonthlyIncome",
+      "importance": 0.0672
+    },
+    {
+      "feature": "EnvironmentSatisfaction",
+      "importance": 0.0521
+    },
+    {
+      "feature": "WorkLifeBalance",
+      "importance": 0.0519
+    },
+    {
+      "feature": "Age",
+      "importance": 0.0416
+    },
+    {
+      "feature": "StockOptionLevel",
+      "importance": 0.0407
+    },
+    {
+      "feature": "MonthlyRate",
+      "importance": 0.0404
+    },
+    {
+      "feature": "DailyRate",
+      "importance": 0.0393
+    },
+    {
+      "feature": "HourlyRate",
+      "importance": 0.0387
+    },
+    {
+      "feature": "TotalWorkingYears",
+      "importance": 0.035
+    },
+    {
+      "feature": "JobLevel",
+      "importance": 0.0308
+    },
+    {
+      "feature": "PercentSalaryHike",
+      "importance": 0.0277
+    },
+    {
+      "feature": "NumCompaniesWorked",
+      "importance": 0.0236
+    }
+  ]
+}

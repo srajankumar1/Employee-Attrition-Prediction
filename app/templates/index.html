@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM HR Employee Attrition Prediction & Inferential Statistics</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">📊</div>
+        <div class="logo-title">
+          <h1>IBM HR Employee Attrition Analytics</h1>
+          <p>Inferential Statistics • SMOTE • Machine Learning Comparison • UN SDGs</p>
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-info" style="font-size: 0.85rem; padding: 6px 14px;">IST AAT Assignment Project</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Metric Banner -->
+  <div class="stats-banner">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">👥</div>
+      <div class="stat-info">
+        <div class="stat-label">Total Employee Sample</div>
+        <div class="stat-value" id="stat-total-emp">1,470</div>
+        <div class="stat-sub">Dataset Size (IBM HR)</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(244, 63, 94, 0.15); color: #f43f5e;">📉</div>
+      <div class="stat-info">
+        <div class="stat-label">Overall Attrition Rate</div>
+        <div class="stat-value" id="stat-attr-rate">17.1%</div>
+        <div class="stat-sub">Class Imbalance Ratio</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">⚡</div>
+      <div class="stat-info">
+        <div class="stat-label">Top Predictive Model</div>
+        <div class="stat-value" id="stat-top-model">XGBoost</div>
+        <div class="stat-sub">87.89% Mean Accuracy</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">🔑</div>
+      <div class="stat-info">
+        <div class="stat-label">Top Statistical Factor</div>
+        <div class="stat-value" id="stat-top-chi2">OverTime</div>
+        <div class="stat-sub">Chi-Square p < 0.0001</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="main-container">
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('overview')">📌 Executive Overview & SDGs</button>
+      <button class="tab-btn" onclick="switchTab('eda')">📊 Data Explorer & EDA</button>
+      <button class="tab-btn" onclick="switchTab('chi2')">📐 Chi-Square Independence</button>
+      <button class="tab-btn" onclick="switchTab('sampling')">⚡ Sampling & Model Benchmarks</button>
+      <button class="tab-btn" onclick="switchTab('hypothesis')">🧪 Hypothesis Testing (t-Test)</button>
+      <button class="tab-btn" onclick="switchTab('predictor')">🎯 Employee Attrition Predictor</button>
+    </div>
+
+    <!-- TAB 1: Overview & SDGs -->
+    <div id="tab-overview" class="tab-content active">
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">🎯 Objective & Problem Statement</div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 16px;">
+          Organizations face severe financial and operational losses when key employees leave unexpectedly. Replacing an employee costs <strong>50% to 200% of their annual salary</strong> in recruitment, onboarding, and lost productivity.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 10px; border: 1px solid var(--card-border);">
+            <strong style="color: var(--accent-primary);">1. Machine Learning Prediction</strong>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">Build binary classification models to identify employees at risk of leaving (Attrition: Yes / No).</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 10px; border: 1px solid var(--card-border);">
+            <strong style="color: var(--accent-secondary);">2. Inferential Statistics</strong>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">Apply Chi-Square test of independence, Shapiro-Wilk test for normality, and Paired t-Tests across model pairs.</p>
+          </div>
+          <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 10px; border: 1px solid var(--card-border);">
+            <strong style="color: var(--accent-emerald);">3. Class Balancing (SMOTE)</strong>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">Compare Stratified K-Fold, Bootstrap Sampling, and SMOTE (Synthetic Minority Over-sampling Technique).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">🌐 United Nations SDGs Addressed</div>
+        </div>
+        <div class="grid-3" style="margin-bottom: 0;">
+          <div class="sdg-card sdg-3">
+            <div class="sdg-header">
+              <span class="sdg-num" style="color: #4c9f38;">SDG 3</span>
+              <span class="sdg-title">Good Health & Well-being</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Predicting attrition helps identify overworked employees (working heavy OverTime) to prevent burnout and promote mental health at work.</p>
+          </div>
+
+          <div class="sdg-card sdg-9">
+            <div class="sdg-header">
+              <span class="sdg-num" style="color: #f36e27;">SDG 9</span>
+              <span class="sdg-title">Industry, Innovation & Infrastructure</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Applying advanced inferential statistics & machine learning modernizes human capital management and data-driven HR decision making.</p>
+          </div>
+
+          <div class="sdg-card sdg-11">
+            <div class="sdg-header">
+              <span class="sdg-num" style="color: #fd9d24;">SDG 11</span>
+              <span class="sdg-title">Sustainable Cities & Communities</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Stable workplace employment reduces economic instability in local urban communities, fostering long-term social security.</p>
+          </div>
+
+          <div class="sdg-card sdg-12">
+            <div class="sdg-header">
+              <span class="sdg-num" style="color: #bf8b2e;">SDG 12</span>
+              <span class="sdg-title">Responsible Consumption & Production</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Minimizing unnecessary hiring/firing cycles reduces resource waste (recruitment expenses, energy, time) in corporate pipelines.</p>
+          </div>
+
+          <div class="sdg-card sdg-13">
+            <div class="sdg-header">
+              <span class="sdg-num" style="color: #3f7e44;">SDG 13</span>
+              <span class="sdg-title">Climate Action</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Flexible work options and reduced commuting (key retention drivers) directly lower transportation carbon emissions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Data Explorer & EDA -->
+    <div id="tab-eda" class="tab-content">
+      <div class="grid-2">
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">📈 Attrition Class Distribution</div>
+          </div>
+          <div style="height: 300px; position: relative;">
+            <canvas id="chart-class-dist"></canvas>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">⏰ Attrition by OverTime Status</div>
+          </div>
+          <div style="height: 300px; position: relative;">
+            <canvas id="chart-overtime"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">🏢 Attrition Rate by Department</div>
+          </div>
+          <div style="height: 300px; position: relative;">
+            <canvas id="chart-dept"></canvas>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">💍 Attrition by Marital Status</div>
+          </div>
+          <div style="height: 300px; position: relative;">
+            <canvas id="chart-marital"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Chi-Square Tests -->
+    <div id="tab-chi2" class="tab-content">
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">📐 Chi-Square ($\chi^2$) Test of Independence</div>
+          <span class="badge badge-info">Null Hypothesis H₀: Feature and Attrition are Independent</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+          The Chi-Square test determines whether categorical employee attributes have a statistically significant relationship with Attrition ($p < 0.05$). Effect size is measured using <strong>Cramér's V</strong>.
+        </p>
+        <div class="data-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Categorical Feature</th>
+                <th>Chi-Square ($\chi^2$)</th>
+                <th>Degrees of Freedom (dof)</th>
+                <th>p-Value</th>
+                <th>Cramér's V</th>
+                <th>Statistical Significance</th>
+              </tr>
+            </thead>
+            <tbody id="chi2-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">📊 Cramér's V Effect Size Ranking</div>
+        </div>
+        <div style="height: 320px; position: relative;">
+          <canvas id="chart-cramersv"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Sampling & Model Performance -->
+    <div id="tab-sampling" class="tab-content">
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">⚡ 4 ML Models × 3 Sampling Strategies</div>
+        </div>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button class="badge badge-info" style="cursor: pointer; padding: 8px 16px;" onclick="renderSamplingChart('accuracy')">Accuracy</button>
+          <button class="badge badge-warning" style="cursor: pointer; padding: 8px 16px;" onclick="renderSamplingChart('f1')">F1-Score</button>
+          <button class="badge badge-success" style="cursor: pointer; padding: 8px 16px;" onclick="renderSamplingChart('roc')">ROC-AUC</button>
+        </div>
+        <div style="height: 380px; position: relative;">
+          <canvas id="chart-sampling-models"></canvas>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">📋 Comprehensive Sampling Strategy Metrics Table</div>
+        </div>
+        <div class="data-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Sampling Strategy</th>
+                <th>Machine Learning Model</th>
+                <th>Mean Accuracy (± Std)</th>
+                <th>Mean F1-Score</th>
+                <th>Mean ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody id="sampling-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Hypothesis Testing -->
+    <div id="tab-hypothesis" class="tab-content">
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">🧪 1. Shapiro-Wilk Normality Test</div>
+          <span class="badge badge-success">H₀: Fold accuracies follow normal distribution (p > 0.05)</span>
+        </div>
+        <div class="data-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>W-Statistic</th>
+                <th>p-Value</th>
+                <th>Normality Status</th>
+                <th>Interpretation</th>
+              </tr>
+            </thead>
+            <tbody id="shapiro-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-header">
+          <div class="card-title">🔬 2. Paired t-Test Results (Stratified K-Fold Example)</div>
+          <span class="badge badge-info">H₀: μ₁ = μ₂ (No significant difference in mean accuracy)</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+          The paired t-test compares the fold-by-fold accuracy scores between model pairs. When $p < 0.05$, we reject $H_0$ and conclude one model statistically outperforms the other.
+        </p>
+        <div class="data-table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Model Comparison Pair</th>
+                <th>Mean Acc Difference</th>
+                <th>t-Statistic</th>
+                <th>p-Value</th>
+                <th>Statistical Decision</th>
+              </tr>
+            </thead>
+            <tbody id="ttest-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: Employee Risk Predictor Tool -->
+    <div id="tab-predictor" class="tab-content">
+      <div class="grid-2">
+        <!-- Form Container -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">🎯 Employee Risk Assessment Form</div>
+          </div>
+          <form id="predictor-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="pred-Age" class="form-control" value="29" min="18" max="65">
+              </div>
+
+              <div class="form-group">
+                <label>OverTime Work</label>
+                <select id="pred-OverTime" class="form-control">
+                  <option value="Yes" selected>Yes (Overtime Required)</option>
+                  <option value="No">No (Standard Hours)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Marital Status</label>
+                <select id="pred-MaritalStatus" class="form-control">
+                  <option value="Single" selected>Single</option>
+                  <option value="Married">Married</option>
+                  <option value="Divorced">Divorced</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Department</label>
+                <select id="pred-Department" class="form-control">
+                  <option value="Research & Development" selected>Research & Development</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Human Resources">Human Resources</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Job Role</label>
+                <select id="pred-JobRole" class="form-control">
+                  <option value="Laboratory Technician" selected>Laboratory Technician</option>
+                  <option value="Research Scientist">Research Scientist</option>
+                  <option value="Sales Executive">Sales Executive</option>
+                  <option value="Sales Representative">Sales Representative</option>
+                  <option value="Manager">Manager</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Monthly Income ($)</label>
+                <input type="number" id="pred-MonthlyIncome" class="form-control" value="2800" step="100">
+              </div>
+
+              <div class="form-group">
+                <label>Stock Option Level (0 - 3)</label>
+                <select id="pred-StockOptionLevel" class="form-control">
+                  <option value="0" selected>0 (No Equity)</option>
+                  <option value="1">1 (Level 1)</option>
+                  <option value="2">2 (Level 2)</option>
+                  <option value="3">3 (Level 3)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Work Life Balance (1 - 4)</label>
+                <select id="pred-WorkLifeBalance" class="form-control">
+                  <option value="1">1 (Bad)</option>
+                  <option value="2" selected>2 (Fair)</option>
+                  <option value="3">3 (Good)</option>
+                  <option value="4">4 (Best)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Years at Company</label>
+                <input type="number" id="pred-YearsAtCompany" class="form-control" value="2">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-predict">⚡ Calculate Employee Attrition Risk</button>
+          </form>
+        </div>
+
+        <!-- Result Card -->
+        <div class="content-card">
+          <div class="card-header">
+            <div class="card-title">🔍 Predictive Risk Assessment & HR Insights</div>
+          </div>
+          <div class="prediction-result-box" id="prediction-output-container">
+            <div class="meter-wrapper">
+              <div class="score-circle" id="result-score" style="color: var(--accent-amber);">--%</div>
+              <div id="result-badge-container">
+                <span class="badge badge-info" style="font-size: 1rem; padding: 6px 16px;">Click Submit to Evaluate</span>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--card-border); padding-top: 16px;">
+              <strong style="font-size: 0.95rem; color: var(--text-main); display: block; margin-bottom: 10px;">⚠️ Key Risk Drivers</strong>
+              <div id="result-drivers" style="display: flex; flex-direction: column; gap: 8px;">
+                <p style="font-size: 0.85rem; color: var(--text-subtle);">Enter employee data and click calculate.</p>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--card-border); padding-top: 16px;">
+              <strong style="font-size: 0.95rem; color: var(--accent-emerald); display: block; margin-bottom: 10px;">💡 Recommended HR Interventions</strong>
+              <div id="result-recommendations" style="display: flex; flex-direction: column; gap: 8px;">
+                <p style="font-size: 0.85rem; color: var(--text-subtle);">Actionable HR retention guidance will appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Custom JS -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
