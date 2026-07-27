@@ -7,19 +7,20 @@ from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
 
-RESULTS_FILE = "data/results.json"
-MODEL_FILE = "data/model_artifacts.pkl"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_FILE = os.path.join(BASE_DIR, "data", "results.json")
+MODEL_FILE = os.path.join(BASE_DIR, "data", "model_artifacts.pkl")
 
 results_cache = None
 model_artifacts = None
 
 def load_data_artifacts():
     global results_cache, model_artifacts
-    if os.path.exists(RESULTS_FILE):
+    if results_cache is None and os.path.exists(RESULTS_FILE):
         with open(RESULTS_FILE, "r") as f:
             results_cache = json.load(f)
             
-    if os.path.exists(MODEL_FILE):
+    if model_artifacts is None and os.path.exists(MODEL_FILE):
         with open(MODEL_FILE, "rb") as f:
             model_artifacts = pickle.load(f)
 
@@ -29,15 +30,18 @@ def index():
 
 @app.route('/api/results')
 def get_results():
+    load_data_artifacts()
     if results_cache is None:
-        load_data_artifacts()
+        # Fallback if results haven't been computed yet
+        from src.train_and_evaluate import run_full_pipeline
+        res = run_full_pipeline()
+        return jsonify(res)
     return jsonify(results_cache)
 
 @app.route('/api/predict', methods=['POST'])
 def predict():
-    if model_artifacts is None:
-        load_data_artifacts()
-        
+    load_data_artifacts()
+    
     if model_artifacts is None:
         return jsonify({'error': 'Model artifacts not found'}), 500
         
@@ -130,7 +134,10 @@ def predict():
         'recommendations': recommendations
     })
 
+# Always ensure data artifacts exist when server starts
+load_data_artifacts()
+
 if __name__ == '__main__':
-    load_data_artifacts()
-    print("Starting Employee Attrition Prediction Server on http://127.0.0.1:5001")
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    port = int(os.environ.get('PORT', 5001))
+    print(f"Starting Employee Attrition Server on port {port}")
+    app.run(host='0.0.0.0', port=port, debug=False)
