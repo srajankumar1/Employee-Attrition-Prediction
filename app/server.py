@@ -1,13 +1,19 @@
 import os
+import sys
 import json
 import pickle
 import numpy as np
 import pandas as pd
 from flask import Flask, render_template, jsonify, request
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+if os.path.join(BASE_DIR, "src") not in sys.path:
+    sys.path.insert(0, os.path.join(BASE_DIR, "src"))
+
 app = Flask(__name__, template_folder="templates", static_folder="static")
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_FILE = os.path.join(BASE_DIR, "data", "results.json")
 MODEL_FILE = os.path.join(BASE_DIR, "data", "model_artifacts.pkl")
 
@@ -16,13 +22,36 @@ model_artifacts = None
 
 def load_data_artifacts():
     global results_cache, model_artifacts
-    if results_cache is None and os.path.exists(RESULTS_FILE):
-        with open(RESULTS_FILE, "r") as f:
-            results_cache = json.load(f)
-            
-    if model_artifacts is None and os.path.exists(MODEL_FILE):
-        with open(MODEL_FILE, "rb") as f:
-            model_artifacts = pickle.load(f)
+    
+    # Load JSON results
+    if results_cache is None:
+        if os.path.exists(RESULTS_FILE):
+            try:
+                with open(RESULTS_FILE, "r") as f:
+                    results_cache = json.load(f)
+            except Exception as e:
+                print("Failed to load results.json:", e)
+                
+    # Load Model artifacts
+    if model_artifacts is None:
+        if os.path.exists(MODEL_FILE):
+            try:
+                with open(MODEL_FILE, "rb") as f:
+                    model_artifacts = pickle.load(f)
+            except Exception as e:
+                print("Failed to unpickle model_artifacts.pkl, regenerating...", e)
+                model_artifacts = None
+
+    # If missing, regenerate on the fly
+    if results_cache is None or model_artifacts is None:
+        try:
+            print("Regenerating full model pipeline on server startup...")
+            from src.train_and_evaluate import run_full_pipeline
+            results_cache = run_full_pipeline()
+            with open(MODEL_FILE, "rb") as f:
+                model_artifacts = pickle.load(f)
+        except Exception as err:
+            print("Pipeline regeneration error:", err)
 
 @app.route('/')
 def index():
@@ -31,53 +60,42 @@ def index():
 @app.route('/api/results')
 def get_results():
     load_data_artifacts()
-    if results_cache is None:
-        # Fallback if results haven't been computed yet
-        from src.train_and_evaluate import run_full_pipeline
-        res = run_full_pipeline()
-        return jsonify(res)
-    return jsonify(results_cache)
+    return jsonify(results_cache or {})
 
 @app.route('/api/predict', methods=['POST'])
 def predict():
     load_data_artifacts()
     
     if model_artifacts is None:
-        return jsonify({'error': 'Model artifacts not found'}), 500
+        return jsonify({'error': 'Model artifacts not available'}), 500
         
     data = request.json or {}
     
     model = model_artifacts['model']
     scaler = model_artifacts['scaler']
     feature_names = model_artifacts['feature_names']
-    X_df_template = model_artifacts['X_df']
+    categorical_cols = model_artifacts['categorical_cols']
+    column_defaults = model_artifacts.get('column_defaults', {})
     
-    # Construct input row using defaults from template where missing
+    # Construct input row
     input_dict = {}
-    for col in X_df_template.columns:
-        default_val = X_df_template[col].iloc[0]
+    for col, default_val in column_defaults.items():
         if isinstance(default_val, (int, float, np.integer, np.floating)):
-            input_dict[col] = float(data.get(col, X_df_template[col].median()))
+            input_dict[col] = float(data.get(col, default_val))
         else:
             input_dict[col] = str(data.get(col, default_val))
             
     input_df = pd.DataFrame([input_dict])
     
-    # One-Hot Encoding matching trained feature columns
-    categorical_cols = model_artifacts['categorical_cols']
+    # One-Hot Encoding
     input_encoded = pd.get_dummies(input_df, columns=categorical_cols, drop_first=True)
-    
-    # Reindex to match original feature columns
     input_encoded = input_encoded.reindex(columns=feature_names, fill_value=0)
     
-    # Scale features
+    # Scale & Predict
     X_scaled = scaler.transform(input_encoded)
-    
-    # Probability prediction
     prob_attrition = float(model.predict_proba(X_scaled)[0, 1])
     prob_pct = round(prob_attrition * 100, 1)
     
-    # Determine risk tier
     if prob_pct >= 60.0:
         risk_level = 'High'
         risk_color = '#ef4444'
@@ -88,7 +106,6 @@ def predict():
         risk_level = 'Low'
         risk_color = '#10b981'
         
-    # Key risk drivers analysis
     risk_drivers = []
     overtime_val = str(data.get('OverTime', 'No')).strip().lower()
     if overtime_val == 'yes':
@@ -113,7 +130,6 @@ def predict():
     if not risk_drivers:
         risk_drivers.append({'factor': 'Standard Work Profile', 'impact': 'Low Volatility', 'type': 'low'})
         
-    # Recommendations
     recommendations = []
     if overtime_val == 'yes':
         recommendations.append("Rebalance workload to eliminate mandatory overtime and prevent burnout.")
@@ -134,10 +150,12 @@ def predict():
         'recommendations': recommendations
     })
 
-# Always ensure data artifacts exist when server starts
-load_data_artifacts()
+# Load artifacts on module import
+try:
+    load_data_artifacts()
+except Exception as e:
+    print("Startup load_data_artifacts warning:", e)
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5001))
-    print(f"Starting Employee Attrition Server on port {port}")
     app.run(host='0.0.0.0', port=port, debug=False)

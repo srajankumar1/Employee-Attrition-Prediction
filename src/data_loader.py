@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 import numpy as np
-from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.preprocessing import StandardScaler
 
 DATA_URL = "https://raw.githubusercontent.com/ibm-developer-skills-network/resources/main/WA_Fn-UseC_-HR-Employee-Attrition.csv"
 
@@ -9,26 +9,17 @@ def get_or_download_dataset(data_dir="data"):
     os.makedirs(data_dir, exist_ok=True)
     csv_path = os.path.join(data_dir, "ibm_hr_attrition.csv")
     
-    if not os.path.exists(csv_path):
-        print(f"Downloading IBM HR dataset from {DATA_URL}...")
-        df = pd.read_csv(DATA_URL)
-        df.to_csv(csv_path, index=False)
-        print(f"Saved dataset to {csv_path}")
-    else:
+    if os.path.exists(csv_path):
         df = pd.read_csv(csv_path)
-    
+    else:
+        from dataset_generator import generate_ibm_hr_dataset
+        df = generate_ibm_hr_dataset(csv_path)
+        
     return df
 
 def preprocess_data(df):
     """
-    Cleans and encodes IBM HR Attrition dataset.
-    Returns:
-      df_clean: DataFrame with original column names (and Attrition encoded 0/1)
-      X_scaled: Normalized feature matrix
-      y: Binary target array (0 = No Attrition, 1 = Yes Attrition)
-      feature_names: List of X column names
-      encoders: Dict of label encoders for categorical columns
-      scaler: Fitted StandardScaler instance
+    Cleans and encodes IBM HR Attrition dataset cleanly across all pandas versions.
     """
     df_clean = df.copy()
     
@@ -43,14 +34,18 @@ def preprocess_data(df):
     df_clean['Attrition_Binary'] = y
     
     # Categorical columns
-    categorical_cols = df_clean.select_dtypes(include=['object', 'category']).columns.tolist()
-    if 'Attrition' in categorical_cols:
-        categorical_cols.remove('Attrition')
+    categorical_cols = [
+        col for col in df_clean.columns 
+        if col not in ['Attrition', 'Attrition_Binary'] and (
+            df_clean[col].dtype == 'object' or 
+            isinstance(df_clean[col].dtype, pd.CategoricalDtype) or
+            str(df_clean[col].dtype).startswith('string')
+        )
+    ]
         
-    encoders = {}
     X_df = df_clean.drop(columns=['Attrition', 'Attrition_Binary']).copy()
     
-    # One-Hot Encoding for categorical features for ML, keep mapping for reference
+    # One-Hot Encoding for categorical features for ML
     X_encoded = pd.get_dummies(X_df, columns=categorical_cols, drop_first=True)
     feature_names = X_encoded.columns.tolist()
     

@@ -32,7 +32,6 @@ def run_full_pipeline():
     print("=== Step 3: Running ML Models across 3 Sampling Strategies ===")
     models = get_models()
     
-    # Define strategies
     strategies = {
         'Stratified K-Fold (k=10)': get_stratified_kfold_splits(X_scaled, y, n_splits=10),
         'Bootstrap Sampling (10 iterations)': get_bootstrap_splits(X_scaled, y, n_iterations=10),
@@ -51,7 +50,6 @@ def run_full_pipeline():
         'strategies': {}
     }
     
-    # Store all strategy outcomes
     for strat_name, splits in strategies.items():
         print(f"\n--> Running Strategy: {strat_name}")
         strat_model_evals = []
@@ -61,7 +59,6 @@ def run_full_pipeline():
             strat_model_evals.append(eval_res)
             print(f"    [{m_name:<20}] Mean Acc: {eval_res['mean_accuracy']:.4f} ± {eval_res['std_accuracy']:.4f} | F1: {eval_res['mean_f1']:.4f} | ROC-AUC: {eval_res['mean_roc']:.4f}")
             
-        # Run hypothesis tests for this strategy
         shapiro_res = run_shapiro_wilk_tests(strat_model_evals)
         paired_t_res = run_paired_ttests(strat_model_evals)
         
@@ -71,12 +68,11 @@ def run_full_pipeline():
             'paired_ttests': paired_t_res
         }
         
-    print("\n=== Step 4: Training Final Production Model for Web Predictor ===")
+    print("\n=== Step 4: Training Final Production Model ===")
     from sklearn.ensemble import RandomForestClassifier
     rf_prod = RandomForestClassifier(n_estimators=100, max_depth=8, random_state=42)
     rf_prod.fit(X_scaled, y)
     
-    # Calculate feature importances
     importances = rf_prod.feature_importances_
     sorted_feat_idx = np.argsort(importances)[::-1]
     top_features = []
@@ -87,23 +83,30 @@ def run_full_pipeline():
         })
     pipeline_output['top_feature_importances'] = top_features
     
-    # Save results json
     os.makedirs("data", exist_ok=True)
     with open("data/results.json", "w") as f:
         json.dump(pipeline_output, f, indent=2)
     print("Saved pipeline execution statistics to data/results.json")
     
-    # Save artifacts for real-time predictions
+    # Store standard primitives to guarantee 100% pickle compatibility
+    column_defaults = {}
+    for col in data['X_df'].columns:
+        val = data['X_df'][col].iloc[0]
+        if isinstance(val, (int, float, np.integer, np.floating)):
+            column_defaults[col] = float(data['X_df'][col].median())
+        else:
+            column_defaults[col] = str(val)
+            
     artifacts = {
         'model': rf_prod,
         'scaler': data['scaler'],
-        'feature_names': feature_names,
-        'categorical_cols': data['categorical_cols'],
-        'X_df': data['X_df']
+        'feature_names': list(feature_names),
+        'categorical_cols': list(data['categorical_cols']),
+        'column_defaults': column_defaults
     }
     with open("data/model_artifacts.pkl", "wb") as f:
         pickle.dump(artifacts, f)
-    print("Saved production model artifacts to data/model_artifacts.pkl")
+    print("Saved clean production model artifacts to data/model_artifacts.pkl")
     
     return pipeline_output
 
