@@ -152,7 +152,7 @@ Open **`http://127.0.0.1:5001`** in your browser! 🚀
 
 **Srajan Kumar**  
 - **GitHub**: [@srajankumar1](https://github.com/srajankumar1)  
-- **Live Demo**: [employee-attrition-prediction.onrender.com]([https://employee-attrition-prediction.onrender.com](https://employee-attrition-prediction-u7wt.onrender.com/))
+- **Live Demo**: [employee-attrition-prediction.onrender.com]([https://employee-attrition-prediction-u7wt.onrender.com/])
 
 ---
 
